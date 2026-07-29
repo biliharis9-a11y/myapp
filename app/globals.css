@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* ======================================
+   ベーススタイル：アクセシビリティ重視
+   ====================================== */
+
+/* ベースフォントサイズは JS（FontSizeProvider）で制御 */
+html {
+  font-size: 1.125rem; /* 18px デフォルト */
+  line-height: 1.75;
+}
+
+/* フォーカスリング：高視認性 */
+:focus-visible {
+  outline: 3px solid #15803d;
+  outline-offset: 3px;
+}
+
+/* スムーズスクロール：動作制限モードを尊重 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* スキップリンクをフォーカス時に表示 */
+.sr-only:focus {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  clip: auto;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+/* 選択色：高コントラスト */
+::selection {
+  background-color: #bbf7d0;
+  color: #14532d;
+}
+
+/* Print styles */
+@media print {
+  nav, footer, .no-print {
+    display: none;
+  }
+}
